@@ -51,7 +51,7 @@
   .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--lacquer-bright)}
   .section-num{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--washi-dim)}
 
-  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:120px 0 80px}
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:150px 0 80px}
   .hero-grid{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
   .kicker{display:flex;align-items:center;gap:14px;margin-bottom:28px}
   .kicker .rule{height:1px;width:52px;background:var(--lacquer)}
@@ -171,6 +171,41 @@
   footer .mono{font-size:11px;letter-spacing:.14em;color:var(--washi-dim)}
   footer .seal-dot{color:var(--lacquer)}
 
+
+  /* ===== NAVBAR ===== */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,13,15,.72);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s ease,background .3s ease}
+  .nav.scrolled{border-bottom-color:var(--line);background:rgba(13,13,15,.92)}
+  .nav-in{max-width:1080px;margin:0 auto;padding:0 32px;height:66px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+  .brand svg{width:30px;height:30px;display:block}
+  .brand .bt{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.22em;color:var(--washi);text-transform:uppercase}
+  .nav-links{display:flex;align-items:center;gap:28px}
+  .nav-links a{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.09em;color:var(--washi-dim);transition:color .2s ease;position:relative;padding:4px 0}
+  .nav-links a:hover{color:var(--washi)}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--lacquer);transition:width .25s ease}
+  .nav-links a:hover::after{width:100%}
+  .nav-links a.cta{color:var(--washi);border:1px solid var(--line);padding:8px 16px;border-radius:2px}
+  .nav-links a.cta:hover{border-color:var(--lacquer);color:var(--lacquer-bright)}
+  .nav-links a.cta::after{display:none}
+  .burger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+  .burger span{display:block;width:22px;height:1.5px;background:var(--washi);transition:all .3s ease}
+  .burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+  /* ===== NEWSLETTER ===== */
+  .letter{border:1px solid var(--line);border-radius:3px;padding:44px 40px;position:relative;overflow:hidden}
+  .letter::before{content:"文";position:absolute;right:20px;top:-22px;font-family:'Shippori Mincho',serif;font-size:150px;color:rgba(237,232,224,.03);pointer-events:none;line-height:1}
+  .letter h3{font-family:'Shippori Mincho',serif;font-weight:700;font-size:clamp(23px,3vw,30px);margin-bottom:12px}
+  .letter p{color:var(--washi-dim);font-size:16px;margin-bottom:26px;max-width:52ch}
+  .lf{display:flex;gap:12px;flex-wrap:wrap;max-width:520px}
+  .lf input{flex:1;min-width:220px;background:var(--ink-3);border:1px solid var(--line);border-radius:2px;padding:14px 16px;color:var(--washi);font-family:'Zen Kaku Gothic New',sans-serif;font-size:15px;outline:none;transition:border-color .2s ease}
+  .lf input:focus{border-color:var(--lacquer)}
+  .lf input::placeholder{color:var(--washi-dim)}
+  .lf button{background:var(--lacquer);border:1px solid var(--lacquer);color:var(--washi);font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.07em;padding:14px 24px;border-radius:2px;cursor:pointer;transition:all .25s ease;white-space:nowrap}
+  .lf button:hover{background:var(--lacquer-bright);border-color:var(--lacquer-bright)}
+  .lnote{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--washi-dim);margin-top:16px;letter-spacing:.03em}
+
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
 
@@ -188,6 +223,16 @@
     .disc-grid{grid-template-columns:1fr;gap:40px}
     .lang{grid-template-columns:130px 1fr 90px;gap:12px}
     .scroll-hint{display:none}
+
+    /* nav mobile */
+    .burger{display:flex}
+    .nav-links{position:fixed;top:66px;left:0;right:0;background:rgba(13,13,15,.98);backdrop-filter:blur(16px);flex-direction:column;align-items:stretch;gap:0;padding:8px 0 20px;border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:all .28s ease}
+    .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+    .nav-links a{padding:15px 32px;font-size:14px}
+    .nav-links a::after{display:none}
+    .nav-links a.cta{margin:10px 32px 0;text-align:center}
+    .letter{padding:34px 26px}
+
   }
   @media (max-width:480px){
     .wrap{padding:0 22px}
@@ -202,6 +247,30 @@
 </head>
 <body>
 <main>
+
+  <!-- NAVBAR -->
+  <nav class="nav" id="nav">
+    <div class="nav-in">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#ede8e0" stroke-width="3"/>
+          <circle cx="50" cy="50" r="24" fill="#c1272d"/>
+          <line x1="24" y1="74" x2="76" y2="26" stroke="#ede8e0" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="bt">Digital Ronin</span>
+      </a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navlinks">
+        <a href="/#ronin">Le Ronin</a>
+        <a href="/#campaigns">Parcours</a>
+        <a href="/#arsenal">Arsenal</a>
+        <a href="/blog">Journal</a>
+        <a href="/#summon" class="cta">Me contacter</a>
+      </div>
+    </div>
+  </nav>
 
   <header class="hero">
     <div class="wrap">
@@ -421,6 +490,25 @@
     </div>
   </section>
 
+  <!-- NEWSLETTER / JOURNAL -->
+  <section class="block" id="journal" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head reveal"><span class="section-num">06</span><h2>Le Journal</h2><span class="jp">文</span></div>
+      <div class="letter reveal">
+        <h3>Chroniques d'un Digital Ronin</h3>
+        <p>Réflexions de terrain sur la direction SI, la gouvernance, la cybersécurité et la transformation — écrites par quelqu'un qui les a pratiquées, pas seulement lues.</p>
+        <form class="lf" id="lform">
+          <input type="email" id="lmail" placeholder="votre@email.com" required aria-label="Votre email">
+          <button type="submit">S'abonner</button>
+        </form>
+        <p class="lnote" id="lnote">Pas de spam. Se désabonner à tout moment.</p>
+        <div style="margin-top:26px">
+          <a class="btn btn-ghost" href="/blog">Lire les chroniques →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="summon" id="summon">
     <div class="wrap">
       <div class="inner reveal">
@@ -447,6 +535,44 @@
     if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
     var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});
     els.forEach(function(e){io.observe(e)});
+  })();
+
+  // navbar : ombre au scroll
+  (function(){
+    var nav=document.getElementById('nav');
+    if(!nav)return;
+    function s(){ nav.classList.toggle('scrolled', window.scrollY>20); }
+    s(); window.addEventListener('scroll',s,{passive:true});
+  })();
+
+  // menu burger (mobile)
+  (function(){
+    var b=document.getElementById('burger'), l=document.getElementById('navlinks');
+    if(!b||!l)return;
+    b.addEventListener('click',function(){
+      var open=l.classList.toggle('open');
+      b.classList.toggle('open',open);
+      b.setAttribute('aria-expanded',open);
+    });
+    l.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){ l.classList.remove('open'); b.classList.remove('open'); b.setAttribute('aria-expanded','false'); });
+    });
+  })();
+
+  // newsletter : ouvre le mail pré-rempli (aucun serveur requis)
+  (function(){
+    var f=document.getElementById('lform'), m=document.getElementById('lmail'), n=document.getElementById('lnote');
+    if(!f)return;
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=(m.value||'').trim();
+      if(!v)return;
+      var body='Bonjour Amine, je souhaite recevoir vos chroniques.%0D%0A%0D%0AEmail : '+encodeURIComponent(v);
+      window.location.href='mailto:amine.faddaoui@gmail.com?subject=Inscription%20aux%20Chroniques&body='+body;
+      n.textContent = "Votre messagerie va s'ouvrir pour confirmer.";
+      n.style.color='var(--lacquer-bright)';
+      m.value='';
+    });
   })();
 </script>
 
